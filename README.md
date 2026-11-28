@@ -167,6 +167,4 @@ as [Wikimedia Germany](https://wikimedia.de) employee for the [Wikidata project]
 ## Links
 
 * [Serialization on Packagist](https://packagist.org/packages/serialization/serialization)
-* [Serialization on Ohloh](https://www.ohloh.net/p/serialization-php)
-* [TravisCI build status](https://travis-ci.org/wmde/Serialization)
 * [Serialization on ScrutinizerCI](https://scrutinizer-ci.com/g/wmde/Serialization/)
