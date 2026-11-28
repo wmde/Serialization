@@ -26,12 +26,10 @@ interface Serializer {
 	 *
 	 * @since 1.0
 	 *
-	 * @param mixed $object
-	 *
 	 * @return array|int|string|bool|float A possibly nested structure consisting of only arrays and
 	 *  scalar values.
 	 * @throws SerializationException
 	 */
-	public function serialize( $object );
+	public function serialize( mixed $object ): mixed;
 
 }

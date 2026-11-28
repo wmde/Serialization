@@ -14,19 +14,15 @@ use InvalidArgumentException;
 class DispatchingDeserializer implements DispatchableDeserializer {
 
 	/**
-	 * @var DispatchableDeserializer[]
-	 */
-	private $deserializers;
-
-	/**
 	 * @param DispatchableDeserializer[] $deserializers
 	 */
-	public function __construct( array $deserializers = [] ) {
+	public function __construct(
+		private array $deserializers = []
+	) {
 		$this->assertAreDeserializers( $deserializers );
-		$this->deserializers = $deserializers;
 	}
 
-	private function assertAreDeserializers( array $deserializers ) {
+	private function assertAreDeserializers( array $deserializers ): void {
 		foreach ( $deserializers as $deserializer ) {
 			if ( !is_object( $deserializer ) || !( $deserializer instanceof DispatchableDeserializer ) ) {
 				throw new InvalidArgumentException(
@@ -36,7 +32,7 @@ class DispatchingDeserializer implements DispatchableDeserializer {
 		}
 	}
 
-	public function deserialize( $serialization ) {
+	public function deserialize( mixed $serialization ): mixed {
 		foreach ( $this->deserializers as $deserializer ) {
 			if ( $deserializer->isDeserializerFor( $serialization ) ) {
 				return $deserializer->deserialize( $serialization );
@@ -48,7 +44,7 @@ class DispatchingDeserializer implements DispatchableDeserializer {
 		);
 	}
 
-	public function isDeserializerFor( $serialization ) {
+	public function isDeserializerFor( mixed $serialization ): bool {
 		foreach ( $this->deserializers as $deserializer ) {
 			if ( $deserializer->isDeserializerFor( $serialization ) ) {
 				return true;
@@ -60,10 +56,8 @@ class DispatchingDeserializer implements DispatchableDeserializer {
 
 	/**
 	 * @since 3.0
-	 *
-	 * @param DispatchableDeserializer $serializer
 	 */
-	public function addDeserializer( DispatchableDeserializer $serializer ) {
+	public function addDeserializer( DispatchableDeserializer $serializer ): void {
 		$this->deserializers[] = $serializer;
 	}
 

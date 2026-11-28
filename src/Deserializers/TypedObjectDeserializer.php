@@ -15,26 +15,13 @@ use Deserializers\Exceptions\UnsupportedTypeException;
  */
 abstract class TypedObjectDeserializer implements DispatchableDeserializer {
 
-	/**
-	 * @var string
-	 */
-	private $objectType;
-
-	/**
-	 * @var string
-	 */
-	private $typeKey;
-
-	/**
-	 * @param string $objectType
-	 * @param string $typeKey
-	 */
-	public function __construct( $objectType, $typeKey = 'objectType' ) {
-		$this->objectType = $objectType;
-		$this->typeKey = $typeKey;
+	public function __construct(
+		private string $objectType,
+		private string $typeKey = 'objectType'
+	) {
 	}
 
-	protected function assertCanDeserialize( $serialization ) {
+	protected function assertCanDeserialize( mixed $serialization ): void {
 		if ( !$this->hasObjectType( $serialization ) ) {
 			throw new MissingTypeException();
 		}
@@ -44,15 +31,15 @@ abstract class TypedObjectDeserializer implements DispatchableDeserializer {
 		}
 	}
 
-	public function isDeserializerFor( $serialization ) {
+	public function isDeserializerFor( mixed $serialization ): bool {
 		return $this->hasObjectType( $serialization ) && $this->hasCorrectObjectType( $serialization );
 	}
 
-	private function hasCorrectObjectType( array $serialization ) {
+	private function hasCorrectObjectType( array $serialization ): bool {
 		return $serialization[$this->typeKey] === $this->objectType;
 	}
 
-	private function hasObjectType( $serialization ) {
+	private function hasObjectType( mixed $serialization ): bool {
 		return is_array( $serialization )
 			&& array_key_exists( $this->typeKey, $serialization );
 	}
@@ -60,11 +47,8 @@ abstract class TypedObjectDeserializer implements DispatchableDeserializer {
 	/**
 	 * @deprecated since 4.0, just do your own "if ( array_key_exists( … ) )" or
 	 *  "if ( isset( … ) )" instead
-	 *
-	 * @param array $array
-	 * @param string $attributeName
 	 */
-	protected function requireAttribute( array $array, $attributeName ) {
+	protected function requireAttribute( array $array, string $attributeName ): void {
 		if ( !array_key_exists( $attributeName, $array ) ) {
 			throw new MissingAttributeException(
 				$attributeName
@@ -74,22 +58,19 @@ abstract class TypedObjectDeserializer implements DispatchableDeserializer {
 
 	/**
 	 * @deprecated since 4.0, just do your own "if ( is_array( … ) )" instead
-	 *
-	 * @param array $array
-	 * @param string $attributeName
 	 */
-	protected function assertAttributeIsArray( array $array, $attributeName ) {
+	protected function assertAttributeIsArray( array $array, string $attributeName ): void {
 		$this->assertAttributeInternalType( $array, $attributeName, 'array' );
 	}
 
 	/**
 	 * @deprecated since 4.0, just do your own "if ( is_string( … ) )" and such instead
-	 *
-	 * @param array $array
-	 * @param string $attributeName
-	 * @param string $internalType
 	 */
-	protected function assertAttributeInternalType( array $array, $attributeName, $internalType ) {
+	protected function assertAttributeInternalType(
+		array $array,
+		string $attributeName,
+		string $internalType
+	): void {
 		if ( gettype( $array[$attributeName] ) !== $internalType ) {
 			throw new InvalidAttributeException(
 				$attributeName,

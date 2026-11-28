@@ -6,26 +6,27 @@ use Deserializers\DispatchableDeserializer;
 use Deserializers\DispatchingDeserializer;
 use Deserializers\Exceptions\DeserializationException;
 use InvalidArgumentException;
+use PHPUnit\Framework\TestCase;
 
 /**
- * @covers Deserializers\DispatchingDeserializer
+ * @covers \Deserializers\DispatchingDeserializer
  *
  * @license GPL-2.0-or-later
  * @author Jeroen De Dauw < jeroendedauw@gmail.com >
  */
-class DispatchingDeserializerTest extends \PHPUnit\Framework\TestCase {
+class DispatchingDeserializerTest extends TestCase {
 
-	public function testCanConstructWithNoDeserializers() {
+	public function testCanConstructWithNoDeserializers(): void {
 		new DispatchingDeserializer( [] );
 		$this->assertTrue( true );
 	}
 
-	public function testCannotConstructWithNonDeserializers() {
+	public function testCannotConstructWithNonDeserializers(): void {
 		$this->expectException( InvalidArgumentException::class );
 		new DispatchingDeserializer( [ 42, 'foobar' ] );
 	}
 
-	public function testCanDeserialize() {
+	public function testCanDeserialize(): void {
 		$subDeserializer = $this->createMock( DispatchableDeserializer::class );
 
 		$subDeserializer->expects( $this->exactly( 4 ) )
@@ -42,7 +43,7 @@ class DispatchingDeserializerTest extends \PHPUnit\Framework\TestCase {
 		$this->assertTrue( $serializer->isDeserializerFor( 31337 ) );
 	}
 
-	public function testDeserializeWithDeserializableValues() {
+	public function testDeserializeWithDeserializableValues(): void {
 		$subDeserializer = $this->createMock( DispatchableDeserializer::class );
 
 		$subDeserializer->expects( $this->any() )
@@ -55,11 +56,17 @@ class DispatchingDeserializerTest extends \PHPUnit\Framework\TestCase {
 
 		$serializer = new DispatchingDeserializer( [ $subDeserializer ] );
 
-		$this->assertEquals( 42, $serializer->deserialize( 'foo' ) );
-		$this->assertEquals( 42, $serializer->deserialize( null ) );
+		$this->assertEquals(
+			42,
+			$serializer->deserialize( 'foo' )
+		);
+		$this->assertEquals(
+			42,
+			$serializer->deserialize( null )
+		);
 	}
 
-	public function testSerializeWithUnserializableValue() {
+	public function testSerializeWithUnserializableValue(): void {
 		$subDeserializer = $this->createMock( DispatchableDeserializer::class );
 
 		$subDeserializer->expects( $this->once() )
@@ -72,7 +79,7 @@ class DispatchingDeserializerTest extends \PHPUnit\Framework\TestCase {
 		$serializer->deserialize( 0 );
 	}
 
-	public function testSerializeWithMultipleSubSerializers() {
+	public function testSerializeWithMultipleSubSerializers(): void {
 		$subDeserializer0 = $this->createMock( DispatchableDeserializer::class );
 
 		$subDeserializer0->expects( $this->any() )
@@ -97,10 +104,13 @@ class DispatchingDeserializerTest extends \PHPUnit\Framework\TestCase {
 			$subDeserializer2,
 		] );
 
-		$this->assertEquals( 42, $serializer->deserialize( 'foo' ) );
+		$this->assertEquals(
+			42,
+			$serializer->deserialize( 'foo' )
+		);
 	}
 
-	public function testAddSerializer() {
+	public function testAddSerializer(): void {
 		$deserializer = new DispatchingDeserializer( [] );
 
 		$subDeserializer = $this->createMock( DispatchableDeserializer::class );

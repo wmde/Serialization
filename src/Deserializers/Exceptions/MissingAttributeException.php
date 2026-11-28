@@ -15,16 +15,11 @@ use Throwable;
  */
 class MissingAttributeException extends DeserializationException {
 
-	private $attributeName;
-
-	/**
-	 * @param string $attributeName
-	 * @param string $message
-	 * @param Throwable|null $previous
-	 */
-	public function __construct( $attributeName, $message = '', ?Throwable $previous = null ) {
-		$this->attributeName = $attributeName;
-
+	public function __construct(
+		private string $attributeName,
+		string $message = '',
+		?Throwable $previous = null
+	) {
 		if ( $message === '' ) {
 			$message = 'Attribute "' . $attributeName . '" is missing';
 		}
@@ -32,11 +27,7 @@ class MissingAttributeException extends DeserializationException {
 		parent::__construct( $message, $previous );
 	}
 
-	/**
-	 * @return string
-	 */
-	public function getAttributeName() {
+	public function getAttributeName(): string {
 		return $this->attributeName;
 	}
-
 }

@@ -4,18 +4,19 @@ namespace Deserializers\Tests\Phpunit\Exceptions;
 
 use Deserializers\Exceptions\InvalidAttributeException;
 use Exception;
+use PHPUnit\Framework\TestCase;
 use TypeError;
 
 /**
- * @covers Deserializers\Exceptions\InvalidAttributeException
+ * @covers \Deserializers\Exceptions\InvalidAttributeException
  *
  * @license GPL-2.0-or-later
  * @author Jeroen De Dauw < jeroendedauw@gmail.com >
  * @author Thiemo Kreuz
  */
-class InvalidAttributeExceptionTest extends \PHPUnit\Framework\TestCase {
+class InvalidAttributeExceptionTest extends TestCase {
 
-	public function testConstructorWithOnlyRequiredArguments() {
+	public function testConstructorWithOnlyRequiredArguments(): void {
 		$exception = new InvalidAttributeException( 'attribute', 'value' );
 
 		$this->assertSame( 'attribute', $exception->getAttributeName() );
@@ -25,7 +26,7 @@ class InvalidAttributeExceptionTest extends \PHPUnit\Framework\TestCase {
 		$this->assertNull( $exception->getPrevious() );
 	}
 
-	public function testConstructorWithAllArguments() {
+	public function testConstructorWithAllArguments(): void {
 		$previous = new Exception( 'previous' );
 		$exception = new InvalidAttributeException(
 			'attribute', 'value', 'customMessage', $previous
@@ -37,7 +38,7 @@ class InvalidAttributeExceptionTest extends \PHPUnit\Framework\TestCase {
 		$this->assertSame( $previous, $exception->getPrevious() );
 	}
 
-	public function testConstructorWithPreviousTypeError() {
+	public function testConstructorWithPreviousTypeError(): void {
 		$previous = new TypeError( 'previous' );
 		$exception = new InvalidAttributeException(
 			'attribute', 'value', 'customMessage', $previous

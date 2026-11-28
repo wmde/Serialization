@@ -4,18 +4,19 @@ namespace Deserializers\Tests\Phpunit\Exceptions;
 
 use Deserializers\Exceptions\UnsupportedTypeException;
 use Exception;
+use PHPUnit\Framework\TestCase;
 use TypeError;
 
 /**
- * @covers Deserializers\Exceptions\UnsupportedTypeException
+ * @covers \Deserializers\Exceptions\UnsupportedTypeException
  *
  * @license GPL-2.0-or-later
  * @author Jeroen De Dauw < jeroendedauw@gmail.com >
  * @author Thiemo Kreuz
  */
-class UnsupportedTypeExceptionTest extends \PHPUnit\Framework\TestCase {
+class UnsupportedTypeExceptionTest extends TestCase {
 
-	public function testConstructorWithOnlyRequiredArguments() {
+	public function testConstructorWithOnlyRequiredArguments(): void {
 		$exception = new UnsupportedTypeException( 'type' );
 
 		$this->assertSame( 'type', $exception->getUnsupportedType() );
@@ -23,7 +24,7 @@ class UnsupportedTypeExceptionTest extends \PHPUnit\Framework\TestCase {
 		$this->assertNull( $exception->getPrevious() );
 	}
 
-	public function testConstructorWithAllArguments() {
+	public function testConstructorWithAllArguments(): void {
 		$previous = new Exception( 'previous' );
 		$exception = new UnsupportedTypeException( 'type', 'customMessage', $previous );
 
@@ -32,7 +33,7 @@ class UnsupportedTypeExceptionTest extends \PHPUnit\Framework\TestCase {
 		$this->assertSame( $previous, $exception->getPrevious() );
 	}
 
-	public function testConstructorWithPreviousTypeError() {
+	public function testConstructorWithPreviousTypeError(): void {
 		$previous = new TypeError( 'previous' );
 		$exception = new UnsupportedTypeException( 'type', 'customMessage', $previous );
 

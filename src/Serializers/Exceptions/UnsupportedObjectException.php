@@ -12,23 +12,15 @@ use Throwable;
  */
 class UnsupportedObjectException extends SerializationException {
 
-	private $unsupportedObject;
-
-	/**
-	 * @param mixed $unsupportedObject
-	 * @param string $message
-	 * @param Throwable|null $previous
-	 */
-	public function __construct( $unsupportedObject, $message = '', ?Throwable $previous = null ) {
-		$this->unsupportedObject = $unsupportedObject;
-
+	public function __construct(
+		private mixed $unsupportedObject,
+		string $message = '',
+		?Throwable $previous = null
+	) {
 		parent::__construct( $message, $previous );
 	}
 
-	/**
-	 * @return mixed
-	 */
-	public function getUnsupportedObject() {
+	public function getUnsupportedObject(): mixed {
 		return $this->unsupportedObject;
 	}
 
