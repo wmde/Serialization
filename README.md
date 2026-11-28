@@ -14,7 +14,7 @@ Also contains various Exceptions and a few basic (de)serialization utilities.
 
 ## Requirements
 
-* PHP 7.4 or later
+* PHP 8.3 or later
 
 ## Installation
 

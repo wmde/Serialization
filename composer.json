@@ -24,11 +24,11 @@
 		"irc": "irc://irc.libera.chat/wikidata"
 	},
 	"require": {
-		"php": ">=7.4"
+		"php": ">=8.3"
 	},
 	"require-dev": {
-		"phpunit/phpunit": "^9",
-		"mediawiki/mediawiki-codesniffer": "^45"
+		"phpunit/phpunit": "^9.6",
+		"mediawiki/mediawiki-codesniffer": "^52"
 	},
 	"autoload": {
 		"psr-4": {
