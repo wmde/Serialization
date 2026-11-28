@@ -12,11 +12,6 @@ interface DispatchableDeserializer extends Deserializer {
 
 	/**
 	 * @since 1.0
-	 *
-	 * @param mixed $serialization
-	 *
-	 * @return boolean
 	 */
-	public function isDeserializerFor( $serialization );
-
+	public function isDeserializerFor( mixed $serialization ): bool;
 }

@@ -3,28 +3,25 @@
 namespace Deserializers\Tests\Phpunit\Deserializers;
 
 use Deserializers\TypedObjectDeserializer;
+use PHPUnit\Framework\TestCase;
 
 /**
- * @covers Deserializers\TypedObjectDeserializer
+ * @covers \Deserializers\TypedObjectDeserializer
  *
  * @license GPL-2.0-or-later
  * @author Jeroen De Dauw < jeroendedauw@gmail.com >
  */
-class TypedObjectDeserializerTest extends \PHPUnit\Framework\TestCase {
+class TypedObjectDeserializerTest extends TestCase {
 
-	private const DEFAULT_TYPE_KEY = 'objectType';
-	private const DUMMY_TYPE_VALUE = 'someType';
+	private const string DEFAULT_TYPE_KEY = 'objectType';
+	private const string DUMMY_TYPE_VALUE = 'someType';
 
-	public function testGivenDefaultObjectKey_isDeserializerForReturnsTrue() {
+	public function testGivenDefaultObjectKey_isDeserializerForReturnsTrue(): void {
 		$serialization = $this->newStubSerializationWithTypeKey( self::DEFAULT_TYPE_KEY );
 		$this->assertTrue( $this->newMockDeserializer()->isDeserializerFor( $serialization ) );
 	}
 
-	/**
-	 * @param string $typeKey
-	 * @return TypedObjectDeserializer
-	 */
-	private function newMockDeserializer( $typeKey = self::DEFAULT_TYPE_KEY ) {
+	private function newMockDeserializer( string $typeKey = self::DEFAULT_TYPE_KEY ): TypedObjectDeserializer {
 		return $this->getMockForAbstractClass(
 			TypedObjectDeserializer::class,
 			[
@@ -34,16 +31,16 @@ class TypedObjectDeserializerTest extends \PHPUnit\Framework\TestCase {
 		);
 	}
 
-	private function newStubSerializationWithTypeKey( $typeKey ) {
+	private function newStubSerializationWithTypeKey( string $typeKey ): array {
 		return [ $typeKey => self::DUMMY_TYPE_VALUE ];
 	}
 
-	public function testGivenUnknownObjectKey_isDeserializerForReturnsFalse() {
+	public function testGivenUnknownObjectKey_isDeserializerForReturnsFalse(): void {
 		$serialization = $this->newStubSerializationWithTypeKey( 'someNonsenseTypeKey' );
 		$this->assertFalse( $this->newMockDeserializer()->isDeserializerFor( $serialization ) );
 	}
 
-	public function testGivenSpecifiedObjectKey_isDeserializerForReturnsTrue() {
+	public function testGivenSpecifiedObjectKey_isDeserializerForReturnsTrue(): void {
 		$specifiedTypeKey = 'myAwesomeTypeKey';
 
 		$serialization = $this->newStubSerializationWithTypeKey( $specifiedTypeKey );

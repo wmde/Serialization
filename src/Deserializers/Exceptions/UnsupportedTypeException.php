@@ -15,16 +15,11 @@ use Throwable;
  */
 class UnsupportedTypeException extends DeserializationException {
 
-	private $type;
-
-	/**
-	 * @param mixed $type
-	 * @param string $message
-	 * @param Throwable|null $previous
-	 */
-	public function __construct( $type, $message = '', ?Throwable $previous = null ) {
-		$this->type = $type;
-
+	public function __construct(
+		private mixed $type,
+		string $message = '',
+		?Throwable $previous = null
+	) {
 		if ( $message === '' && is_scalar( $type ) ) {
 			$message = 'Type "' . $type . '" is unsupported';
 		}
@@ -32,11 +27,7 @@ class UnsupportedTypeException extends DeserializationException {
 		parent::__construct( $message, $previous );
 	}
 
-	/**
-	 * @return mixed
-	 */
-	public function getUnsupportedType() {
+	public function getUnsupportedType(): mixed {
 		return $this->type;
 	}
-
 }

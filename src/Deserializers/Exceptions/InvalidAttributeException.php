@@ -16,24 +16,12 @@ use Throwable;
  */
 class InvalidAttributeException extends DeserializationException {
 
-	private $attributeName;
-	private $attributeValue;
-
-	/**
-	 * @param string $attributeName
-	 * @param mixed $attributeValue
-	 * @param string $message
-	 * @param Throwable|null $previous
-	 */
 	public function __construct(
-		$attributeName,
-		$attributeValue,
-		$message = '',
+		private string $attributeName,
+		private mixed $attributeValue,
+		string $message = '',
 		?Throwable $previous = null
 	) {
-		$this->attributeName = $attributeName;
-		$this->attributeValue = $attributeValue;
-
 		if ( $message === '' ) {
 			$message = 'Attribute "' . $attributeName . '"';
 
@@ -47,18 +35,11 @@ class InvalidAttributeException extends DeserializationException {
 		parent::__construct( $message, $previous );
 	}
 
-	/**
-	 * @return string
-	 */
-	public function getAttributeName() {
+	public function getAttributeName(): string {
 		return $this->attributeName;
 	}
 
-	/**
-	 * @return string
-	 */
-	public function getAttributeValue() {
-		return $this->attributeValue;
+	public function getAttributeValue(): string {
+		return (string)$this->attributeValue;
 	}
-
 }

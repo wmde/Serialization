@@ -3,21 +3,23 @@
 namespace Serializers\Tests\Phpunit\Serializers;
 
 use InvalidArgumentException;
+use PHPUnit\Framework\TestCase;
 use Serializers\DispatchableSerializer;
 use Serializers\DispatchingSerializer;
 use Serializers\Exceptions\UnsupportedObjectException;
+use stdClass;
 
 /**
- * @covers Serializers\DispatchingSerializer
+ * @covers \Serializers\DispatchingSerializer
  *
  * @group Serialization
  *
  * @license GPL-2.0-or-later
  * @author Jeroen De Dauw < jeroendedauw@gmail.com >
  */
-class DispatchingSerializerTest extends \PHPUnit\Framework\TestCase {
+class DispatchingSerializerTest extends TestCase {
 
-	public function testConstructWithNoSerializers() {
+	public function testConstructWithNoSerializers(): void {
 		$serializer = new DispatchingSerializer( [] );
 
 		$this->assertFalse( $serializer->isSerializerFor( 'foo' ) );
@@ -28,9 +30,9 @@ class DispatchingSerializerTest extends \PHPUnit\Framework\TestCase {
 		$serializer->serialize( 'foo' );
 	}
 
-	public function testConstructWithInvalidArgumentsCausesException() {
+	public function testConstructWithInvalidArgumentsCausesException(): void {
 		$this->expectException( InvalidArgumentException::class );
-		new DispatchingSerializer( [ new \stdClass() ] );
+		new DispatchingSerializer( [ new stdClass() ] );
 	}
 
 	public function testCanSerialize() {
@@ -50,7 +52,7 @@ class DispatchingSerializerTest extends \PHPUnit\Framework\TestCase {
 		$this->assertTrue( $serializer->isSerializerFor( 31337 ) );
 	}
 
-	public function testSerializeWithSerializableValues() {
+	public function testSerializeWithSerializableValues(): void {
 		$subSerializer = $this->createMock( DispatchableSerializer::class );
 
 		$subSerializer->expects( $this->any() )
@@ -67,7 +69,7 @@ class DispatchingSerializerTest extends \PHPUnit\Framework\TestCase {
 		$this->assertEquals( 42, $serializer->serialize( null ) );
 	}
 
-	public function testSerializeWithUnserializableValue() {
+	public function testSerializeWithUnserializableValue(): void {
 		$subSerializer = $this->createMock( DispatchableSerializer::class );
 
 		$subSerializer->expects( $this->once() )
@@ -80,7 +82,7 @@ class DispatchingSerializerTest extends \PHPUnit\Framework\TestCase {
 		$serializer->serialize( 0 );
 	}
 
-	public function testSerializeWithMultipleSubSerializers() {
+	public function testSerializeWithMultipleSubSerializers(): void {
 		$subSerializer0 = $this->createMock( DispatchableSerializer::class );
 
 		$subSerializer0->expects( $this->any() )
@@ -104,7 +106,7 @@ class DispatchingSerializerTest extends \PHPUnit\Framework\TestCase {
 		$this->assertEquals( 42, $serializer->serialize( 'foo' ) );
 	}
 
-	public function testAddSerializer() {
+	public function testAddSerializer(): void {
 		$serializer = new DispatchingSerializer( [] );
 
 		$subSerializer = $this->createMock( DispatchableSerializer::class );

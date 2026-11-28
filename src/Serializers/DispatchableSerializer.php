@@ -12,11 +12,7 @@ interface DispatchableSerializer extends Serializer {
 
 	/**
 	 * @since 3.0
-	 *
-	 * @param mixed $object
-	 *
-	 * @return boolean
 	 */
-	public function isSerializerFor( $object );
+	public function isSerializerFor( mixed $object ): bool;
 
 }

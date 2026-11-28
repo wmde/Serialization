@@ -4,18 +4,19 @@ namespace Deserializers\Tests\Phpunit\Exceptions;
 
 use Deserializers\Exceptions\MissingAttributeException;
 use Exception;
+use PHPUnit\Framework\TestCase;
 use TypeError;
 
 /**
- * @covers Deserializers\Exceptions\MissingAttributeException
+ * @covers \Deserializers\Exceptions\MissingAttributeException
  *
  * @license GPL-2.0-or-later
  * @author Jeroen De Dauw < jeroendedauw@gmail.com >
  * @author Thiemo Kreuz
  */
-class MissingAttributeExceptionTest extends \PHPUnit\Framework\TestCase {
+class MissingAttributeExceptionTest extends TestCase {
 
-	public function testConstructorWithOnlyRequiredArguments() {
+	public function testConstructorWithOnlyRequiredArguments(): void {
 		$exception = new MissingAttributeException( 'attribute' );
 
 		$this->assertSame( 'attribute', $exception->getAttributeName() );
@@ -23,7 +24,7 @@ class MissingAttributeExceptionTest extends \PHPUnit\Framework\TestCase {
 		$this->assertNull( $exception->getPrevious() );
 	}
 
-	public function testConstructorWithAllArguments() {
+	public function testConstructorWithAllArguments(): void {
 		$previous = new Exception( 'previous' );
 		$exception = new MissingAttributeException( 'attribute', 'customMessage', $previous );
 
@@ -32,7 +33,7 @@ class MissingAttributeExceptionTest extends \PHPUnit\Framework\TestCase {
 		$this->assertSame( $previous, $exception->getPrevious() );
 	}
 
-	public function testConstructorWithPreviousTypeError() {
+	public function testConstructorWithPreviousTypeError(): void {
 		$previous = new TypeError( 'previous' );
 		$exception = new MissingAttributeException( 'attribute', 'customMessage', $previous );
 

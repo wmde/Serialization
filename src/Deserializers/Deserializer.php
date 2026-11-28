@@ -24,11 +24,8 @@ interface Deserializer {
 	 *
 	 * @since 1.0
 	 *
-	 * @param mixed $serialization
-	 *
-	 * @return object
 	 * @throws DeserializationException
 	 */
-	public function deserialize( $serialization );
+	public function deserialize( mixed $serialization ): mixed;
 
 }

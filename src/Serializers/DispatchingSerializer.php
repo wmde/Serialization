@@ -14,19 +14,13 @@ use Serializers\Exceptions\UnsupportedObjectException;
 class DispatchingSerializer implements DispatchableSerializer {
 
 	/**
-	 * @var DispatchableSerializer[]
-	 */
-	private $serializers;
-
-	/**
 	 * @param DispatchableSerializer[] $serializers
 	 */
-	public function __construct( array $serializers = [] ) {
+	public function __construct( private array $serializers = [] ) {
 		$this->assertAreSerializers( $serializers );
-		$this->serializers = $serializers;
 	}
 
-	private function assertAreSerializers( array $serializers ) {
+	private function assertAreSerializers( array $serializers ): void {
 		foreach ( $serializers as $serializer ) {
 			if ( !( $serializer instanceof DispatchableSerializer ) ) {
 				throw new InvalidArgumentException(
@@ -36,7 +30,7 @@ class DispatchingSerializer implements DispatchableSerializer {
 		}
 	}
 
-	public function serialize( $object ) {
+	public function serialize( mixed $object ): mixed {
 		foreach ( $this->serializers as $serializer ) {
 			if ( $serializer->isSerializerFor( $object ) ) {
 				return $serializer->serialize( $object );
@@ -46,7 +40,7 @@ class DispatchingSerializer implements DispatchableSerializer {
 		throw new UnsupportedObjectException( $object );
 	}
 
-	public function isSerializerFor( $object ) {
+	public function isSerializerFor( mixed $object ): bool {
 		foreach ( $this->serializers as $serializer ) {
 			if ( $serializer->isSerializerFor( $object ) ) {
 				return true;
@@ -58,10 +52,8 @@ class DispatchingSerializer implements DispatchableSerializer {
 
 	/**
 	 * @since 3.0
-	 *
-	 * @param DispatchableSerializer $serializer
 	 */
-	public function addSerializer( DispatchableSerializer $serializer ) {
+	public function addSerializer( DispatchableSerializer $serializer ): void {
 		$this->serializers[] = $serializer;
 	}
 

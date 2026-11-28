@@ -4,25 +4,26 @@ namespace Deserializers\Tests\Phpunit\Exceptions;
 
 use Deserializers\Exceptions\DeserializationException;
 use Exception;
+use PHPUnit\Framework\TestCase;
 use TypeError;
 
 /**
- * @covers Deserializers\Exceptions\DeserializationException
+ * @covers \Deserializers\Exceptions\DeserializationException
  *
  * @license GPL-2.0-or-later
  * @author Jeroen De Dauw < jeroendedauw@gmail.com >
  * @author Thiemo Kreuz
  */
-class DeserializationExceptionTest extends \PHPUnit\Framework\TestCase {
+class DeserializationExceptionTest extends TestCase {
 
-	public function testConstructorWithOnlyRequiredArguments() {
+	public function testConstructorWithOnlyRequiredArguments(): void {
 		$exception = new DeserializationException();
 
 		$this->assertSame( '', $exception->getMessage() );
 		$this->assertNull( $exception->getPrevious() );
 	}
 
-	public function testConstructorWithAllArguments() {
+	public function testConstructorWithAllArguments(): void {
 		$previous = new Exception( 'previous' );
 		$exception = new DeserializationException( 'customMessage', $previous );
 
@@ -30,7 +31,7 @@ class DeserializationExceptionTest extends \PHPUnit\Framework\TestCase {
 		$this->assertSame( $previous, $exception->getPrevious() );
 	}
 
-	public function testConstructorWithPreviousTypeError() {
+	public function testConstructorWithPreviousTypeError(): void {
 		$previous = new TypeError( 'previous' );
 		$exception = new DeserializationException( 'customMessage', $previous );
 
